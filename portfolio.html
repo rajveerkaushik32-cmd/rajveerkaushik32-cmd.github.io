@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajveer Kumar - Portfolio</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --text: #e5e5e5;
+            --muted: #888888;
+            --accent: #64ffda;
+            --card-bg: #121212;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 32px 0; border-bottom: 1px solid #222;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+        
+        nav a { margin-left: 24px; text-decoration: none; color: var(--text); transition: color 0.3s; }
+        nav a:hover { color: var(--accent); }
+
+        .hero { padding: 80px 0; text-align: center; }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 16px; }
+        p.subtitle { color: var(--muted); max-width: 70ch; margin: 0 auto 32px; }
+
+        .section { padding: 48px 0; border-top: 1px solid #222; }
+        
+        h2 { font-size: 1.5rem; color: var(--accent); margin-bottom: 24px; }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        
+        .skill-card { background: var(--card-bg); padding: 24px; border-radius: 12px; transition: transform 0.3s; }
+        .skill-card:hover { transform: translateY(-4px); }
+
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; }
+        
+        .project-card { background: var(--card-bg); padding: 28px; border-radius: 16px; transition: transform 0.3s; }
+        .project-card:hover { transform: translateY(-4px); }
+
+        .cert-list, .volunteer-list { list-style: none; }
+        .cert-list li, .volunteer-list li { padding: 12px 0; border-bottom: 1px solid #222; }
+        .cert-list li:last-child, .volunteer-list li:last-child { border-bottom: none; }
+
+        footer { text-align: center; padding: 48px 0; color: var(--muted); font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 16px; align-items: flex-start; }
+            nav a { margin-left: 0; margin-right: 24px; }
+            h1 { font-size: 2rem; }
+        }
+
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Rajveer Kumar</div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <section id="about" class="hero fade-in">
+            <h1>Motivated B.Tech CSE Student (5th Semester)</h1>
+            <p class="subtitle">Full-stack web and mobile development, database management, and backend technologies. Seeking a Backend Developer / Software Engineer role to apply skills in Python, Django, Java, and React Native while contributing to scalable, well-engineered systems.</p>
+            <div style="margin-top: 24px;">
+                <a href="mailto:rajveer.kumar.24@pcu.edu.in" style="background: var(--accent); color: #000; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Email Me</a>
+                <a href="https://linkedin.com/in/rajveer-kumar-a6918a264" target="_blank" style="margin-left: 16px; color: var(--accent); text-decoration: none;">LinkedIn</a>
+                <a href="https://github.com/rajveerkaushik32-cmd" target="_blank" style="color: var(--accent); text-decoration: none;">GitHub</a>
+            </div>
+        </section>
+
+        <section id="skills" class="section fade-in">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Languages</h3>
+                    <p style="margin-top: 8px;">Java, Python, JavaScript, C++, SQL</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Frameworks</h3>
+                    <p style="margin-top: 8px;">Django, Express.js, React.js, React Native (Expo), Node.js</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Databases</h3>
+                    <p style="margin-top: 8px;">MySQL, MongoDB, SQLite, PostgreSQL (Supabase)</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Tools & Platforms</h3>
+                    <p style="margin-top: 8px;">Git, GitHub, REST APIs, Streamlit, MongoDB Atlas, EAS Build, Google Gemini API</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Concepts</h3>
+                    <p style="margin-top: 8px;">OOP, DSA, DBMS, Exception Handling, Multithreading, ACID Properties, Row Level Security (RLS)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section fade-in">
+            <h2>Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Goal Companion — AI-Powered Mobile Productivity App</h3>
+                    <p style="margin-top: 8px; color: var(--muted); font-size: 0.9rem;">Tech Stack: React Native (Expo), Supabase (PostgreSQL), Google Gemini API, EAS Build</p>
+                    <ul style="margin-top: 12px; padding-left: 24px; font-size: 0.95rem;">
+                        <li>Designed and built a full-stack mobile app end-to-end: goal-based AI daily scheduling, evening performance review, and a saved-content archive with link metadata fetching</li>
+                        <li>Designed a relational database schema in Supabase (PostgreSQL) with foreign key relationships and configured Row Level Security (RLS) policies</li>
+                        <li>Integrated Google Gemini API using structured JSON-schema prompting to generate daily schedules and AI-driven planned-vs-actual performance analysis</li>
+                        <li>Implemented local push notifications for schedule reminders using Expo Notifications</li>
+                        <li>Built metadata auto-fetching for saved content links (YouTube oEmbed, Open Graph parsing) with manual fallback entry</li>
+                        <li>Debugged and resolved real production build issues, including Gradle build failures and dependency version conflicts, to ship a distributable Android APK via EAS Build</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>DevPrep AI</h3>
+                    <p style="margin-top: 8px; color: var(--muted); font-size: 0.9rem;">Tech Stack: Python, Groq API (LLaMA 3.3-70B), Streamlit, GitHub</p>
+                    <ul style="margin-top: 12px; padding-left: 24px; font-size: 0.95rem;">
+                        <li>Built an AI-powered web app combining a DSA Problem Explainer and MCQ Quiz Generator</li>
+                        <li>Integrated Groq API with environment variable-based API key security</li>
+                        <li>Deployed on Streamlit Cloud via GitHub with session state management</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>SkillSwap (TimeBank)</h3>
+                    <p style="margin-top: 8px; color: var(--muted); font-size: 0.9rem;">Tech Stack: MongoDB, Express.js, React.js, Node.js (MERN Stack), MongoDB Atlas</p>
+                    <ul style="margin-top: 12px; padding-left: 24px; font-size: 0.95rem;">
+                        <li>Built a full-stack time-banking skill exchange platform for a university hackathon (Ideathon 3.0, PCU)</li>
+                        <li>Implemented user authentication, skill listings, and a time-credit exchange system</li>
+                        <li>Configured MongoDB Atlas with cloud deployment and resolved production environment issues</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>IoT Distance Measurement System</h3>
+                    <p style="margin-top: 8px; color: var(--muted); font-size: 0.9rem;">Tech Stack: Arduino Uno, HC-SR04 Ultrasonic Sensor, I2C LCD Display</p>
+                    <ul style="margin-top: 12px; padding-left: 24px; font-size: 0.95rem;">
+                        <li>Developed an embedded IoT project measuring real-time distance using an ultrasonic sensor</li>
+                        <li>Displayed readings on an I2C LCD; built as part of SY CSE IoT coursework mini-project</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications" class="section fade-in">
+            <h2>Certifications</h2>
+            <ul class="cert-list">
+                <li><strong>Google Cybersecurity Professional Certificate</strong> — Google / Coursera (9-course specialization: network security, Linux, SQL, Python for cybersecurity, threat detection & response)</li>
+                <li><strong>Introduction to Operating Systems Specialization</strong> — Codio / Coursera (Virtualization, Memory Management, Concurrency, Persistence)</li>
+                <li><strong>SQL for Data Science</strong> — University of California, Davis / Coursera</li>
+                <li><strong>Full-Stack Development with Django: Managing Migrations</strong> — Meta / Coursera</li>
+                <li><strong>Database Management Essentials</strong> — University of Colorado System / Coursera</li>
+                <li><strong>Django Web Framework</strong> — Meta / Coursera</li>
+                <li><strong>Communicating Your Best Self</strong> — Arizona State University / Coursera</li>
+                <li><strong>Successful Presentation</strong> — University of Colorado Boulder / Coursera</li>
+            </ul>
+        </section>
+
+        <section id="volunteering" class="section fade-in">
+            <h2>Volunteering</h2>
+            <ul class="volunteer-list">
+                <li><strong>Campus/Event Volunteer — Schindler India</strong><br>Contributed as a campus volunteer for Schindler India, supporting event coordination and organizational activities.</li>
+            </ul>
+        </section>
+
+        <footer id="contact">
+            <div class="container">
+                <p style="margin-bottom: 8px;">📞 +91 9960388988 | ✉️ rajveer.kumar.24@pcu.edu.in</p>
+                <p style="margin-bottom: 8px;"><a href="https://linkedin.com/in/rajveer-kumar-a6918a264" target="_blank">LinkedIn Profile</a></p>
+                <p style="margin-bottom: 8px;"><a href="https://github.com/rajveerkaushik32-cmd" target="_blank">GitHub Repository</a></p>
+                <p style="margin-top: 16px;">References available upon request.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Add fade-in animation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => el.style.opacity = '1');
+        });
+    </script>
+</body>
+</html>
