@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajveer Kumar — Backend & Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EEF2F3;
+    --card: #FFFFFF;
+    --ink: #10222E;
+    --slate: #4C6470;
+    --slate-soft: #7E939C;
+    --amber: #E3A028;
+    --amber-deep: #B97E14;
+    --line: #D8E0E1;
+    --radius: 14px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Space Grotesk',sans-serif; margin:0; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px; }
+
+  /* NAV */
+  nav.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,242,243,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1080px; margin:0 auto;
+  }
+  .nav-mark{ font-weight:700; font-size:1.05rem; }
+  .nav-mark span{ color:var(--amber-deep); }
+  .nav-links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    text-decoration:none; font-size:0.92rem; font-weight:500; color:var(--slate);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-links a:focus-visible, a:focus-visible{ outline:2px solid var(--amber-deep); outline-offset:3px; border-radius:4px; }
+
+  /* HERO */
+  header.hero{ padding:88px 0 64px; }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--amber-deep);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px; display:block;
+  }
+  .hero h1{ font-size:3rem; line-height:1.05; margin-bottom:20px; }
+  .hero-sub{ font-size:1.08rem; color:var(--slate); max-width:46ch; margin-bottom:32px; }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:10px; font-weight:600; font-size:0.94rem;
+    text-decoration:none; border:1px solid transparent; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(16,34,46,0.25); }
+  .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--slate-soft); }
+  .btn-ghost:hover{ border-color:var(--ink); transform:translateY(-2px); }
+
+  /* SCHEDULE CARD — signature element */
+  .schedule-card{
+    background:var(--card); border-radius:var(--radius); border:1px solid var(--line);
+    padding:22px; box-shadow:0 20px 50px -20px rgba(16,34,46,0.25);
+  }
+  .schedule-card-head{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:16px; padding-bottom:14px; border-bottom:1px dashed var(--line);
+  }
+  .schedule-card-head .label{ font-weight:600; font-size:0.95rem; }
+  .schedule-card-head .dot{
+    width:8px; height:8px; border-radius:50%; background:var(--amber); display:inline-block; margin-right:8px;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+  .block{
+    display:grid; grid-template-columns:64px 1fr; gap:14px;
+    padding:11px 0; border-bottom:1px solid var(--line);
+  }
+  .block:last-child{ border-bottom:none; }
+  .block .time{ font-family:'JetBrains Mono',monospace; font-size:0.82rem; color:var(--slate-soft); padding-top:2px; }
+  .block .task{ font-size:0.92rem; font-weight:500; }
+  .block .task small{ display:block; font-weight:400; color:var(--slate-soft); font-size:0.8rem; margin-top:2px; }
+
+  /* SECTIONS */
+  section{ padding:64px 0; }
+  .section-head{ margin-bottom:36px; }
+  .section-num{
+    font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--amber-deep);
+    display:block; margin-bottom:10px;
+  }
+  .section-head h2{ font-size:1.9rem; }
+  .section-head p{ color:var(--slate); margin-top:10px; max-width:60ch; }
+
+  /* ABOUT */
+  .about-text{ font-size:1.05rem; max-width:70ch; color:var(--ink); }
+  .about-text strong{ color:var(--ink); }
+
+  /* SKILLS */
+  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+  .skill-group{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .skill-group h3{ font-size:0.95rem; margin-bottom:12px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:'JetBrains Mono',monospace; font-size:0.76rem;
+    background:var(--paper); border:1px solid var(--line); color:var(--slate);
+    padding:5px 10px; border-radius:7px;
+  }
+
+  /* FEATURED PROJECT */
+  .featured{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:36px; display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start;
+  }
+  .featured-badge{
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:0.72rem;
+    color:var(--amber-deep); background:rgba(227,160,40,0.12); padding:4px 10px;
+    border-radius:6px; margin-bottom:14px; text-transform:uppercase; letter-spacing:0.06em;
+  }
+  .featured h3{ font-size:1.5rem; margin-bottom:10px; }
+  .featured p{ color:var(--slate); margin-bottom:18px; }
+  .feature-list{ list-style:none; margin:0 0 20px; padding:0; }
+  .feature-list li{
+    position:relative; padding-left:20px; margin-bottom:10px; font-size:0.94rem; color:var(--ink);
+  }
+  .feature-list li::before{
+    content:"→"; position:absolute; left:0; color:var(--amber-deep); font-weight:600;
+  }
+  .tech-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+
+  /* PROJECT GRID */
+  .project-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; }
+  .project-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .project-card:hover{ transform:translateY(-4px); box-shadow:0 16px 30px -18px rgba(16,34,46,0.3); }
+  .project-card h3{ font-size:1.1rem; margin-bottom:8px; }
+  .project-card p{ color:var(--slate); font-size:0.92rem; margin-bottom:14px; }
+  .project-card .tech-tags{ margin-bottom:0; }
+  .project-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:14px;
+    font-size:0.86rem; font-weight:600; text-decoration:none; color:var(--ink);
+    border-bottom:1px solid var(--ink);
+  }
+
+  /* CERTS */
+  .cert-list{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .cert-item{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:14px 18px; font-size:0.9rem; display:flex; gap:10px; align-items:flex-start;
+  }
+  .cert-item .mark{ color:var(--amber-deep); font-weight:700; margin-top:1px; }
+
+  /* CONTACT */
+  .contact-card{
+    background:var(--ink); color:var(--paper); border-radius:20px; padding:48px;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px; align-items:center;
+  }
+  .contact-card h2{ color:var(--paper); font-size:1.7rem; margin-bottom:10px; }
+  .contact-card p{ color:#B9C6CC; max-width:40ch; }
+  .contact-links{ display:flex; gap:14px; flex-wrap:wrap; }
+  .contact-links .btn-primary{ background:var(--amber); color:var(--ink); }
+  .contact-links .btn-primary:hover{ box-shadow:0 8px 20px rgba(227,160,40,0.3); }
+  .contact-links .btn-ghost{ border-color:#3A4E58; color:var(--paper); }
+  .contact-links .btn-ghost:hover{ border-color:var(--paper); }
+
+  footer{ text-align:center; padding:32px 0 48px; color:var(--slate-soft); font-size:0.85rem; }
+
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .schedule-card-head .dot{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .featured{ grid-template-columns:1fr; }
+    .hero h1{ font-size:2.3rem; }
+    .nav-links{ gap:16px; }
+    .nav-links a{ font-size:0.84rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <div class="nav-mark">RAJVEER<span>.</span>DEV</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">// backend & full-stack developer</span>
+        <h1>Rajveer Kumar builds things that ship — end to end.</h1>
+        <p class="hero-sub">CS student at Pimpri Chinchwad University. I go from database schema to deployed app, debugging the real problems along the way — not just the tutorial version.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+        </div>
+      </div>
+
+      <div class="schedule-card reveal">
+        <div class="schedule-card-head">
+          <span class="label"><span class="dot"></span>Today's build log</span>
+          <span class="mono" style="font-size:0.78rem;color:var(--slate-soft);">LIVE</span>
+        </div>
+        <div class="block">
+          <div class="time mono">06:30</div>
+          <div class="task">DSA Practice<small>Arrays, STL, problem solving</small></div>
+        </div>
+        <div class="block">
+          <div class="time mono">09:00</div>
+          <div class="task">Backend Development<small>Django, PostgreSQL, REST APIs</small></div>
+        </div>
+        <div class="block">
+          <div class="time mono">14:00</div>
+          <div class="task">Ship & Debug<small>Real production issues, not just demos</small></div>
+        </div>
+        <div class="block">
+          <div class="time mono">21:00</div>
+          <div class="task">Review & Iterate<small>What worked, what didn't, what's next</small></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-head reveal">
+      <span class="section-num">01 / about</span>
+      <h2>Learns by building, not just studying</h2>
+    </div>
+    <p class="about-text reveal">
+      I'm a <strong>B.Tech Computer Science</strong> student (5th semester) with hands-on experience across
+      full-stack web and mobile development, backend systems, and databases. My approach: pick something I
+      don't fully know yet, build a real working version of it, and close the gaps by debugging actual
+      problems — RLS policies, Gradle build failures, dependency conflicts, production environment issues —
+      rather than stopping at "it works on my machine." I'm currently focused on strengthening DSA and backend
+      depth (Django, databases, system design) while continuing to ship projects.
+    </p>
+  </section>
+
+  <section id="projects">
+    <div class="section-head reveal">
+      <span class="section-num">02 / featured project</span>
+      <h2>Goal Companion</h2>
+      <p>An AI-powered mobile productivity app — the project this whole page's schedule card is inspired by.</p>
+    </div>
+
+    <div class="featured reveal">
+      <div>
+        <span class="featured-badge">React Native · Supabase · Gemini AI</span>
+        <h3>Goal-based daily scheduling, powered by AI</h3>
+        <p>
+          A full-stack mobile app that turns a stated goal into a daily schedule, reminds you throughout the
+          day, and reviews what you actually did each evening — with AI comparing planned vs. actual and
+          suggesting adjustments.
+        </p>
+        <ul class="feature-list">
+          <li>Relational database schema in Supabase (PostgreSQL) with Row Level Security policies</li>
+          <li>Gemini API integrated with structured JSON-schema prompting for schedule generation & review</li>
+          <li>Local push notifications for schedule reminders</li>
+          <li>Archive feature with automatic link metadata fetching (YouTube oEmbed, Open Graph parsing)</li>
+          <li>Shipped as a distributable Android APK via EAS Build — including real Gradle debugging</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="chip">React Native (Expo)</span>
+          <span class="chip">Supabase / PostgreSQL</span>
+          <span class="chip">Google Gemini API</span>
+          <span class="chip">EAS Build</span>
+        </div>
+        <!-- Add your GitHub repo link below if public -->
+        <a class="project-link" href="#" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="schedule-card">
+        <div class="schedule-card-head">
+          <span class="label">Evening Review</span>
+        </div>
+        <div class="block">
+          <div class="time mono">✓</div>
+          <div class="task">DSA Study Session<small>Completed as planned</small></div>
+        </div>
+        <div class="block">
+          <div class="time mono">✓</div>
+          <div class="task">Backend work block<small>Completed, ran long</small></div>
+        </div>
+        <div class="block">
+          <div class="time mono">…</div>
+          <div class="task">Archive review<small style="color:var(--amber-deep);">AI suggests: schedule tomorrow 9:30 AM</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head reveal">
+      <span class="section-num">03 / other work</span>
+      <h2>More things I've built</h2>
+    </div>
+    <div class="project-grid reveal">
+
+      <div class="project-card">
+        <h3>DevPrep AI</h3>
+        <p>An AI-powered web app combining a DSA Problem Explainer and MCQ Quiz Generator, built with the Groq API (LLaMA 3.3-70B).</p>
+        <div class="tech-tags">
+          <span class="chip">Python</span>
+          <span class="chip">Groq API</span>
+          <span class="chip">Streamlit</span>
+        </div>
+        <a class="project-link" href="https://github.com/rajveerkaushik32-cmd/Devprep-ai" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <h3>SkillSwap (TimeBank)</h3>
+        <p>A full-stack time-banking skill exchange platform built for a university hackathon (Ideathon 3.0, PCU), with user auth and a time-credit exchange system.</p>
+        <div class="tech-tags">
+          <span class="chip">MERN Stack</span>
+          <span class="chip">MongoDB Atlas</span>
+        </div>
+        <a class="project-link" href="#" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <h3>IoT Distance Measurement System</h3>
+        <p>An embedded IoT project measuring real-time distance with an ultrasonic sensor, displaying readings on an I2C LCD.</p>
+        <div class="tech-tags">
+          <span class="chip">Arduino Uno</span>
+          <span class="chip">HC-SR04</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head reveal">
+      <span class="section-num">04 / skills</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="chip-row">
+          <span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span>
+          <span class="chip">C++</span><span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Frameworks</h3>
+        <div class="chip-row">
+          <span class="chip">Django</span><span class="chip">Express.js</span><span class="chip">React.js</span>
+          <span class="chip">React Native</span><span class="chip">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Databases</h3>
+        <div class="chip-row">
+          <span class="chip">MySQL</span><span class="chip">MongoDB</span>
+          <span class="chip">PostgreSQL</span><span class="chip">SQLite</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools & Platforms</h3>
+        <div class="chip-row">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">REST APIs</span>
+          <span class="chip">EAS Build</span><span class="chip">Gemini API</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Concepts</h3>
+        <div class="chip-row">
+          <span class="chip">OOP</span><span class="chip">DSA</span><span class="chip">DBMS</span>
+          <span class="chip">ACID</span><span class="chip">Row Level Security</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head reveal">
+      <span class="section-num">05 / certifications</span>
+      <h2>Certifications</h2>
+    </div>
+    <div class="cert-list reveal">
+      <div class="cert-item"><span class="mark">✓</span>Google Cybersecurity Professional Certificate — Coursera</div>
+      <div class="cert-item"><span class="mark">✓</span>Introduction to Operating Systems — Codio / Coursera</div>
+      <div class="cert-item"><span class="mark">✓</span>SQL for Data Science — UC Davis / Coursera</div>
+      <div class="cert-item"><span class="mark">✓</span>Full-Stack Development with Django — Meta / Coursera</div>
+      <div class="cert-item"><span class="mark">✓</span>Database Management Essentials — UC System / Coursera</div>
+      <div class="cert-item"><span class="mark">✓</span>Django Web Framework — Meta / Coursera</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-card reveal">
+      <div>
+        <h2>Let's talk.</h2>
+        <p>Open to Backend Developer and Software Engineering roles — internships or full-time.</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:rajveer.kumar.24@pcu.edu.in">Email Me</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/rajveer-kumar-a6918a264" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/rajveerkaushik32-cmd" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Built by Rajveer Kumar — designed & coded by hand.</footer>
+</div>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
